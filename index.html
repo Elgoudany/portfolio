@@ -319,11 +319,36 @@ img{display:block}
 .vshot p{color:var(--muted);font-size:15px;max-width:70ch}
 .blurnote{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
 .blurnote::before{content:"";width:10px;height:10px;border-radius:3px;background:repeating-linear-gradient(45deg,var(--muted) 0 2px,transparent 2px 4px)}
-.ct-points{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.ct-points div{border-top:2px solid var(--accent);padding-top:14px;display:grid;gap:6px}
-.ct-points h4{font-size:17px}
-.ct-points p{color:var(--muted);font-size:15px}
-@media (max-width:900px){.ct-hero{grid-template-columns:minmax(0,1fr);padding:22px}.viewer{grid-template-columns:minmax(0,1fr)}.vlist{grid-template-columns:repeat(2,minmax(0,1fr))}.ct-points{grid-template-columns:minmax(0,1fr)}}
+.ct-video{margin:0;display:grid;gap:0;border-radius:14px;overflow:hidden;border:1px solid var(--band-line);background:#0B0E12;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.ct-frame{position:relative;aspect-ratio:16/9;background:#0B0E12}
+.ct-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ct-video figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--band-muted);padding:10px 14px;border-top:1px solid var(--band-line)}
+.ct-video figcaption a{color:var(--band-accent);text-decoration:none;font-weight:600;white-space:nowrap}
+.ct-stats{margin-top:16px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.ct-stats div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:6px;align-content:start}
+.ct-stats b{font-family:var(--display);font-size:30px;line-height:1;font-variant-numeric:tabular-nums;color:var(--signal)}
+.ct-stats span{font-size:13.5px;line-height:1.4;color:var(--muted)}
+.ct-feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ct-feat{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px;align-content:start;transition:border-color .15s,transform .18s}
+.ct-feat:hover{border-color:var(--accent);transform:translateY(-2px)}
+.ct-feat .ill{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.ct-feat .ai{position:absolute;top:16px;right:16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:6px;background:color-mix(in srgb,var(--signal) 15%,transparent);color:var(--signal)}
+.ct-feat h4{font-size:17px;line-height:1.25}
+.ct-feat p{font-size:14.5px;color:var(--muted)}
+.ct-feat .see{justify-self:start;font-size:13.5px;font-weight:600;color:var(--accent);margin-top:2px}
+.ct-feat .see:hover{text-decoration:underline}
+.ct-viewer{margin-top:0}
+.ct-skills{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.ct-skill{border-radius:16px;padding:20px 18px;background:var(--band);color:var(--band-fg);display:grid;gap:10px;align-content:start}
+.ct-skill .ill{color:var(--band-accent)}
+.ct-skill .mono{color:var(--band-accent);font-size:11px}
+.ct-skill h4{font-size:18px;line-height:1.2}
+.ct-skill ul{display:grid;gap:7px;margin-top:2px}
+.ct-skill li{position:relative;padding-left:14px;font-size:14px;line-height:1.45;color:var(--band-muted)}
+.ct-skill li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:2px;background:var(--band-accent)}
+@media (max-width:1100px){.ct-feats{grid-template-columns:repeat(2,minmax(0,1fr))}.ct-skills{grid-template-columns:repeat(3,minmax(0,1fr))}.ct-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.ct-hero{grid-template-columns:minmax(0,1fr);padding:22px}.viewer{grid-template-columns:minmax(0,1fr)}.vlist{grid-template-columns:repeat(2,minmax(0,1fr))}.ct-skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.ct-hero{padding:18px}.ct-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ct-stats b{font-size:26px}.ct-feats,.ct-skills{grid-template-columns:minmax(0,1fr)}}
 
 /* voyages */
 .trips{display:grid;gap:56px}
@@ -558,13 +583,24 @@ img{display:block}
         <div class="tags" id="ct-tags"></div>
         <div class="cta"><a class="btn primary" href="https://cal-track-topaz.vercel.app/" target="_blank" rel="noopener" data-t="ct.open"></a></div>
       </div>
-      <div class="shot"><img src="img/ct-arabe.jpg" alt="CalTrack en arabe, interface en miroir" width="1225" height="470"></div>
+      <figure class="ct-video">
+        <div class="ct-frame"><iframe id="ct-iframe" src="https://drive.google.com/file/d/1l6jyiRhwYgfmkCaA0qsbAQsYw3g_OWEJ/preview" title="CalTrack" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <figcaption><span data-t="ct.vid"></span><a href="https://drive.google.com/file/d/1l6jyiRhwYgfmkCaA0qsbAQsYw3g_OWEJ/view" target="_blank" rel="noopener" data-t="ct.vidopen"></a></figcaption>
+      </figure>
     </div>
-    <div class="viewer">
+    <div class="ct-stats" id="ct-stats"></div>
+
+    <div class="sec-title"><p class="mono" data-t="ct.f.k"></p><h3 data-t="ct.f.t"></h3><p data-t="ct.f.i"></p></div>
+    <div class="ct-feats" id="ct-feats"></div>
+
+    <div class="sec-title" id="ct-screens"><p class="mono" data-t="ct.v.k"></p><h3 data-t="ct.v.t"></h3></div>
+    <div class="viewer ct-viewer">
       <div class="vlist" id="vlist" role="tablist"></div>
       <div class="vshot" id="vshot" role="tabpanel" aria-live="polite"></div>
     </div>
-    <div class="ct-points" id="ct-points"></div>
+
+    <div class="sec-title"><p class="mono" data-t="ct.s.k"></p><h3 data-t="ct.s.t"></h3><p data-t="ct.s.i"></p></div>
+    <div class="ct-skills" id="ct-skills"></div>
   </div>
   <div class="pager" data-pager></div>
 </div></section>
@@ -647,7 +683,7 @@ fr:{
  "ai.kicker":"InnovX · 2025","ai.title":"Chatbot Ajib : 9 cas d'usage priorisés, 5 livrés","ai.intro":"Chez InnovX, j'ai piloté le chatbot IA des Achats, de la priorisation des cas d'usage au suivi des utilisateurs. Cinq cas sur neuf ont été livrés ; les autres ont été mis en pause ou sont assurés par l'ERP.","role.k":"Mon rôle, concrètement","role.t":"J'étais rattaché aux Achats, en support. La Product Owner officielle faisait partie de l'équipe IA. Dans les faits, je tenais le rôle de Product Owner : je portais les cas d'usage, j'animais le lien avec le métier et je les traduisais directement aux développeurs. Elle supervisait et validait mes traductions.","fact.lbl.m":"Mesuré","fact.lbl.e":"Estimé",
  "ai.leg1":"Livré","ai.leg2":"Mis en pause ou assuré par l'ERP","ai.default.b":"5 cas d'usage sur 9 livrés","ai.default.s":"Sélectionnez une case pour voir le détail.",
  "ai.done":"Cas d'usage livré","ai.done.s":"Livré et utilisé par les équipes Achats.","ai.not":"Dépriorisé ou non abouti","ai.not.s":"Arbitrage du management ou contrainte du système d'information, comme l'arrivée de SAP-Ariba.",
- "ct.title":"Nutrition et entraînement, en trois langues","ct.text":"Journal des repas, suivi du poids, programmes d'entraînement et simulateur de journée, avec un catalogue d'aliments marocains. Livrée à de premiers utilisateurs, puis améliorée sur leurs retours.","ct.open":"Ouvrir l'app ↗","ct.blur":"Chiffres personnels floutés",
+ "ct.title":"Nutrition et entraînement, propulsés par l'IA","ct.text":"Repas analysés par l'IA à partir d'un texte, de la voix ou d'une photo, suivi du poids et du déficit, entraînement, coach IA et connexion à Claude. En trois langues, livrée à de premiers utilisateurs puis améliorée sur leurs retours.","ct.vid":"La vidéo de présentation","ct.vidopen":"Ouvrir dans Drive ↗","ct.f.k":"Fonctionnalités","ct.f.t":"Ce que fait l'application","ct.f.i":"Huit blocs, du repas pris en photo jusqu'à l'IA qui pilote l'entraînement. Le badge IA signale ce que l'IA fait à la place de l'utilisateur.","ct.v.k":"En images","ct.v.t":"Les écrans, un par un","ct.s.k":"Compétences mobilisées","ct.s.t":"Ce que CalTrack m'a fait pratiquer","ct.s.i":"Du besoin au produit en ligne, sans équipe de développement : cinq compétences, chacune avec ce qui la prouve dans l'app.","ct.see":"Voir l'écran ↓","ct.open":"Ouvrir l'app ↗","ct.blur":"Chiffres personnels floutés",
  "trip.kicker":"Voyages & photographie","trip.title":"Ce que je regarde quand je ne travaille pas","trip.intro":"J'aime voyager et j'aime photographier. Voici quelques images, cliquez pour les agrandir.",
  "indo.when":"Indonésie · 2017","indo.title":"Sulawesi du Sud, entre rivières et îles","indo.text":"Un séjour d'immersion : musique, scène, cuisine locale et des îles à l'eau turquoise.",
  "nantes.when":"France","nantes.text":"Une sélection de mes meilleures photos de Nantes, montées en vidéo.","nantes.cta":"Voir la vidéo",
@@ -679,7 +715,7 @@ en:{
  "ai.kicker":"InnovX · 2025","ai.title":"Ajib chatbot: 9 prioritised use cases, 5 delivered","ai.intro":"At InnovX I led the Purchasing AI chatbot, from prioritising use cases to following up with users. Five of nine use cases were delivered; the others were put on hold or are handled by the ERP.","role.k":"My role, in practice","role.t":"I sat in the Purchasing team, in a support role. The official Product Owner belonged to the AI team. In practice, I played the Product Owner role: I owned the use cases, ran the link with the business and translated them directly to the developers. She supervised and checked my translations.","fact.lbl.m":"Measured","fact.lbl.e":"Estimate",
  "ai.leg1":"Delivered","ai.leg2":"On hold or handled by the ERP","ai.default.b":"5 of 9 use cases delivered","ai.default.s":"Select a tile to see the detail.",
  "ai.done":"Delivered use case","ai.done.s":"Delivered and used by the Purchasing teams.","ai.not":"Deprioritised or not completed","ai.not.s":"A management trade-off or an information-system constraint, such as the arrival of SAP Ariba.",
- "ct.title":"Nutrition and training, in three languages","ct.text":"Meal log, weight tracking, training programmes and a day simulator, with a catalogue of Moroccan foods. Shipped to first users, then improved on their feedback.","ct.open":"Open the app ↗","ct.blur":"Personal figures blurred",
+ "ct.title":"Nutrition and training, powered by AI","ct.text":"Meals analysed by AI from text, voice or a photo, weight and deficit tracking, training, an AI coach and a connection to Claude. In three languages, shipped to first users then improved on their feedback.","ct.vid":"The promo video","ct.vidopen":"Open in Drive ↗","ct.f.k":"Features","ct.f.t":"What the app does","ct.f.i":"Eight blocks, from a meal snapped in a photo to AI running the training plan. The AI badge marks what AI does on the user's behalf.","ct.v.k":"Screens","ct.v.t":"The screens, one by one","ct.s.k":"Skills put to work","ct.s.t":"What CalTrack made me practise","ct.s.i":"From need to live product, with no development team: five skills, each with what proves it in the app.","ct.see":"See the screen ↓","ct.open":"Open the app ↗","ct.blur":"Personal figures blurred",
  "trip.kicker":"Travel & photography","trip.title":"What I look at when I'm not working","trip.intro":"I love travelling and I love taking pictures. Here are a few, click to enlarge.",
  "indo.when":"Indonesia · 2017","indo.title":"South Sulawesi, between rivers and islands","indo.text":"An immersion stay: music, the stage, local food and islands with turquoise water.",
  "nantes.when":"France","nantes.text":"A selection of my best photos of Nantes, edited into a video.","nantes.cta":"Watch the video",
@@ -763,22 +799,48 @@ var FACTS={fr:[["5/9","Cas d'usage livrés","Sur 9 priorisés avec les Achats","
 var STORY={fr:[["Inetum","Le déclic","Première certification interne en IA générative : comprendre comment fonctionne l'IA et comment s'en servir au quotidien."],["2025 · InnovX","Le passage à l'échelle","Le chatbot Ajib : 9 cas d'usage priorisés avec le métier, 5 livrés et utilisés par les Achats."],["2026 · OCP & CalTrack","Le bout en bout","J'apprends à développer avec l'IA : CalTrack de A à Z, puis un jumeau numérique de l'organisation avec assistant IA chez OCP."]],
  en:[["Inetum","The spark","First internal certification in generative AI: how AI works and how to use it in day-to-day work."],["2025 · InnovX","Scaling up","The Ajib chatbot: 9 use cases prioritised with the business, 5 delivered and used by Purchasing."],["2026 · OCP & CalTrack","End to end","I learn to develop with AI: CalTrack from A to Z, then a digital twin of the organisation with an AI assistant at OCP."]]};
 
-var CT={fr:{tags:["Développement full-stack","GitHub","IA générative","React","Supabase","Vercel","Product design"],
+var CT={fr:{tags:["Vision produit","IA générative","Claude Code","React","Supabase","Vercel","MCP"],
   shots:[["ct-deficit.jpg","Journal du jour","Saisie en FR, EN ou AR, à la voix","Le déficit du jour, les protéines et les fibres, et la saisie des repas en texte libre ou à la voix, dans trois langues."],
    ["ct-poids.jpg","Tendance de poids","Moyenne lissée vs plan","Une tendance lissée sur 7 jours, comparée à la pesée du jour et au plan prévisionnel. On lit la direction, pas le bruit."],
    ["ct-programmes.jpg","Programmes d'entraînement","Adaptés au profil","Trois choix, objectif, niveau et matériel, adaptent les séries, les répétitions et les exercices."],
    ["ct-priorite.jpg","Ma priorité","Sèche, masse ou équilibre","L'utilisateur choisit sa priorité, l'app recommande et ajuste les conseils avec des aliments d'ici."],
    ["ct-simulateur.jpg","Simulateur de journée","Composer avant de manger","On compose une journée type, on voit l'apport, la dépense et le déficit, puis on la copie dans son journal."],
    ["ct-arabe.jpg","Arabe en miroir","Interface de droite à gauche","Toute l'interface bascule en arabe, en miroir, y compris la navigation."]],
-  pts:[["Itérée avec les utilisateurs","Livrée à de premiers utilisateurs, puis améliorée sur leurs retours."],["Trilingue dès le départ","Français, anglais et arabe en miroir, avec un catalogue d'aliments marocains."],["Synchronisée et exportable","Les données sont synchronisées entre appareils et exportables en CSV. Thème clair ou sombre."]]},
- en:{tags:["Full-stack development","GitHub","Generative AI","React","Supabase","Vercel","Product design"],
+  stats:[["3","façons de saisir un repas avec l'IA : texte, voix, photo"],["3","langues : français, anglais, arabe en miroir"],["16","outils MCP pour piloter l'app depuis Claude"],["55","exercices de musculation illustrés"],["500+","tests automatisés avant chaque mise en ligne"]],
+  feats:[["cam",1,"Repas analysés par l'IA","Texte libre, dictée vocale ou photo du repas : l'IA reconnaît les aliments, estime grammes et calories, et on ajuste avant d'ajouter. Une photo d'étiquette suffit pour un produit emballé.",0],
+   ["flame",0,"Déficit du jour","Dépense estimée (métabolisme, digestion, activité, pas, séances) face aux apports. L'accueil affiche ce qu'il reste à manger dans la journée.",-1],
+   ["trend",0,"Poids et progression","Tendance lissée sur 7 jours face au plan, bilan de la semaine, tour de taille et photos de progression gardées sur le téléphone.",1],
+   ["leaf",0,"Nutrition d'ici","Piste sèche, prise de masse ou équilibre, 46 aliments marocains, repas favoris et un simulateur pour composer sa journée avant de manger.",3],
+   ["dumb",0,"Training","Semaine planifiée, journal de séance avec records, stats de force, minuteurs et 55 exercices illustrés, adaptés au niveau et au matériel.",2],
+   ["chat",1,"Coach IA","On pose une question libre ; la réponse s'appuie sur les 14 derniers jours de l'utilisateur : poids, repas, sport, pas.",-1],
+   ["plug",1,"Connectée à Claude (MCP)","Un serveur MCP laisse Claude ou ChatGPT lire et enregistrer repas, poids et séances. Lecture seule par défaut, liens révocables.",-1],
+   ["globe",0,"Trilingue et installable","Français, anglais et arabe en miroir, mode Ramadan, thème clair ou sombre. S'installe sur le téléphone comme une app, sans store.",5]],
+  skills:[["po","Produit","Vision et livraison",["Besoin cadré, puis découpé en lots et en vagues","Fonctions testées derrière des interrupteurs avant ouverture","Bêta sur invitation, retours des utilisateurs intégrés"]],
+   ["ai","IA appliquée","Le bon modèle au bon endroit",["Modèles Claude choisis selon l'usage : texte ou photo","Transcription vocale par Whisper, en trois langues","Quotas et coût suivis à chaque appel"]],
+   ["code","Développement","Construit avec Claude Code",["React et fonctions serverless","Accessibilité vérifiée, interface arabe de droite à gauche","Serveur MCP sur mesure, sans SDK"]],
+   ["model","Données et sécurité","Chacun ne voit que ses données",["Base Supabase avec sécurité par ligne","Connexion par lien e-mail, accès sur invitation","Export complet et suppression du compte"]],
+   ["agile","Mise en ligne et qualité","Livrer souvent, sans casser",["GitHub et déploiement Vercel à chaque mise à jour","Plus de 500 tests automatisés et des tests en navigateur réel","Erreurs remontées de façon anonyme"]]]},
+ en:{tags:["Product vision","Generative AI","Claude Code","React","Supabase","Vercel","MCP"],
   shots:[["ct-deficit.jpg","Daily log","Input in FR, EN or AR, by voice","The day's deficit, protein and fibre, and meal logging in free text or by voice, in three languages."],
    ["ct-poids.jpg","Weight trend","Smoothed average vs plan","A 7-day smoothed trend compared with the day's weigh-in and the planned curve. You read the direction, not the noise."],
    ["ct-programmes.jpg","Training programmes","Adapted to the profile","Three choices, goal, level and equipment, adapt sets, reps and exercises."],
    ["ct-priorite.jpg","My priority","Cut, bulk or balance","Users pick their priority; the app recommends and tunes the advice around local food."],
    ["ct-simulateur.jpg","Day simulator","Plan before you eat","Compose a typical day, see intake, expenditure and deficit, then copy it into your log."],
    ["ct-arabe.jpg","Mirrored Arabic","Right-to-left interface","The whole interface switches to Arabic, mirrored, navigation included."]],
-  pts:[["Iterated with users","Shipped to first users, then improved on their feedback."],["Trilingual from day one","French, English and mirrored Arabic, with a catalogue of Moroccan foods."],["Synced and exportable","Data syncs across devices and exports to CSV. Light or dark theme."]]}};
+  stats:[["3","ways to log a meal with AI: text, voice, photo"],["3","languages: French, English, mirrored Arabic"],["16","MCP tools to drive the app from Claude"],["55","illustrated strength exercises"],["500+","automated tests before each release"]],
+  feats:[["cam",1,"Meals analysed by AI","Free text, voice or a photo of the meal: AI recognises the foods, estimates grams and calories, and you adjust before adding. A photo of the label works for packaged food.",0],
+   ["flame",0,"Daily deficit","Estimated expenditure (metabolism, digestion, activity, steps, workouts) against intake. The home screen shows what is left to eat today.",-1],
+   ["trend",0,"Weight and progress","A 7-day smoothed trend against the plan, a weekly review, waist size and progress photos kept on the phone.",1],
+   ["leaf",0,"Local nutrition","Cut, bulk or balance track, 46 Moroccan foods, favourite meals and a simulator to plan the day before eating.",3],
+   ["dumb",0,"Training","Weekly plan, workout log with records, strength stats, timers and 55 illustrated exercises, matched to level and equipment.",2],
+   ["chat",1,"AI coach","Ask any question; the answer draws on the user's last 14 days: weight, meals, workouts, steps.",-1],
+   ["plug",1,"Connected to Claude (MCP)","An MCP server lets Claude or ChatGPT read and log meals, weight and workouts. Read-only by default, revocable links.",-1],
+   ["globe",0,"Trilingual and installable","French, English and mirrored Arabic, Ramadan mode, light or dark theme. Installs on the phone like an app, no store needed.",5]],
+  skills:[["po","Product","Vision and delivery",["Need scoped, then split into batches and waves","Features tested behind switches before release","Invite-only beta, user feedback built in"]],
+   ["ai","Applied AI","The right model in the right place",["Claude models chosen by use: text or photo","Voice transcription with Whisper, in three languages","Quotas and cost tracked on every call"]],
+   ["code","Development","Built with Claude Code",["React and serverless functions","Accessibility checked, right-to-left Arabic interface","Custom MCP server, no SDK"]],
+   ["model","Data and security","Everyone sees only their own data",["Supabase database with row-level security","Email link sign-in, invite-only access","Full data export and account deletion"]],
+   ["agile","Release and quality","Ship often without breaking things",["GitHub and a Vercel deploy on every update","500+ automated tests and real-browser tests","Errors reported anonymously"]]]}};
 
 var PHOTOS=[
  {src:"img/ph-bateau.jpg",cls:"m-a",fr:"En mer, Indonésie",en:"At sea, Indonesia"},
@@ -885,7 +947,9 @@ function renderCT(){
  $("vlist").innerHTML=c.shots.map(function(s,i){return '<button role="tab" id="sh-'+i+'" data-shot="'+i+'" aria-selected="'+(i===shot)+'"><b>'+esc(s[1])+"</b><span>"+esc(s[2])+"</span></button>"}).join("");
  var s=c.shots[shot];var blurred=shot<2||shot===4;
  $("vshot").innerHTML='<div class="shot"><img src="img/'+s[0]+'" alt="'+esc(s[1])+'"></div><p>'+esc(s[3])+"</p>"+(blurred?'<span class="blurnote">'+esc(t("ct.blur"))+"</span>":"");
- $("ct-points").innerHTML=c.pts.map(function(p){return "<div><h4>"+esc(p[0])+"</h4><p>"+esc(p[1])+"</p></div>"}).join("");
+ $("ct-stats").innerHTML=c.stats.map(function(x){return "<div><b>"+esc(x[0])+"</b><span>"+esc(x[1])+"</span></div>"}).join("");
+ $("ct-feats").innerHTML=c.feats.map(function(f){return '<article class="ct-feat"><span class="ill">'+svg(f[0],22)+"</span>"+(f[1]?'<span class="ai">IA</span>':"")+"<h4>"+esc(f[2])+"</h4><p>"+esc(f[3])+"</p>"+(f[4]>=0?'<button class="see" data-shot="'+f[4]+'">'+esc(t("ct.see"))+"</button>":"")+"</article>"}).join("");
+ $("ct-skills").innerHTML=c.skills.map(function(k){return '<article class="ct-skill"><span class="ill">'+svg(k[0],26)+'</span><p class="mono">'+esc(k[1])+"</p><h4>"+esc(k[2])+"</h4><ul>"+k[3].map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul></article>"}).join("");
 }
 function renderTrips(){
  $("mosaic").innerHTML=PHOTOS.map(function(p,i){return '<button class="'+p.cls+'" data-photo="'+i+'" aria-label="'+esc(p[lang])+'"><img src="'+p.src+'" alt="'+esc(p[lang])+'" loading="lazy"><figcaption>'+esc(p[lang])+"</figcaption></button>"}).join("");
@@ -916,7 +980,7 @@ function renderKit(){
  function li(a){return a.map(function(x){return '<li><b style="font-weight:500">'+esc(x[0])+"</b><span>"+esc(x[1])+"</span></li>"}).join("")}
  $("side").innerHTML="<h3>"+esc(t("certs"))+"</h3><ul>"+li(e.certs)+"</ul><h3>"+esc(t("langs"))+"</h3><ul>"+li(e.langs)+"</ul>";
 }
-var ICON={"model":"<ellipse cx=\"12\" cy=\"5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6\"/>","bench":"<path d=\"M4 20V9l8-5 8 5v11M9 20v-6h6v6\"/><path d=\"M2 20h20\"/>","synth":"<path d=\"M4 5h16M7 10h10M10 15h4M12 15v5\"/>","po": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><path d=\"M8 9h8M8 13h5M8 17h3\"/>", "spec": "<path d=\"M7 3h7l4 4v14H7z\"/><path d=\"M14 3v4h4M10 12h5M10 16h5\"/>", "flow": "<rect x=\"3\" y=\"4\" width=\"6\" height=\"5\" rx=\"1.5\"/><rect x=\"15\" y=\"4\" width=\"6\" height=\"5\" rx=\"1.5\"/><rect x=\"9\" y=\"15\" width=\"6\" height=\"5\" rx=\"1.5\"/><path d=\"M9 6.5h6M6 9v3h12V9M12 12v3\"/>", "org": "<circle cx=\"12\" cy=\"5\" r=\"2.5\"/><circle cx=\"5\" cy=\"18\" r=\"2.5\"/><circle cx=\"12\" cy=\"18\" r=\"2.5\"/><circle cx=\"19\" cy=\"18\" r=\"2.5\"/><path d=\"M12 7.5v8M5 15.5V12h14v3.5\"/>", "bi": "<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/>", "ai": "<path d=\"M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z\"/><path d=\"M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z\"/>", "code": "<path d=\"M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16\"/>", "agile": "<path d=\"M20 12a8 8 0 1 1-2.3-5.6\"/><path d=\"M20 4v4h-4\"/><path d=\"M9 12l2 2 4-4\"/>", "plug": "<path d=\"M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4\"/>", "lean": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>", "work": "<circle cx=\"7\" cy=\"8\" r=\"2.5\"/><circle cx=\"17\" cy=\"8\" r=\"2.5\"/><circle cx=\"12\" cy=\"6\" r=\"2.5\"/><path d=\"M3 18c0-3 2-5 4-5M21 18c0-3-2-5-4-5M8 19c0-3 1.8-5 4-5s4 2 4 5\"/>", "bridge": "<path d=\"M2 17h20M5 17V9M19 17V9M5 9c3 4 11 4 14 0M9 17v-4M15 17v-4\"/>", "present": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M12 16v4M8 20h8M7 12l3-3 2 2 4-4\"/>", "pair": "<circle cx=\"8\" cy=\"8\" r=\"3\"/><circle cx=\"16\" cy=\"8\" r=\"3\"/><path d=\"M3 20c0-3.5 2.2-6 5-6s5 2.5 5 6M11 20c0-3.5 2.2-6 5-6s5 2.5 5 6\"/>", "scale": "<path d=\"M12 3v18M7 21h10M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z\"/>", "learn": "<path d=\"M2 9l10-5 10 5-10 5z\"/><path d=\"M6 11v5c3 2 9 2 12 0v-5M22 9v6\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18\"/>", "hand": "<path d=\"M3 12l4-4 4 2 3-2 7 6-3 3-3-2-2 2-3-2-2 1z\"/>"};
+var ICON={"model":"<ellipse cx=\"12\" cy=\"5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6\"/>","bench":"<path d=\"M4 20V9l8-5 8 5v11M9 20v-6h6v6\"/><path d=\"M2 20h20\"/>","synth":"<path d=\"M4 5h16M7 10h10M10 15h4M12 15v5\"/>","po": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><path d=\"M8 9h8M8 13h5M8 17h3\"/>", "spec": "<path d=\"M7 3h7l4 4v14H7z\"/><path d=\"M14 3v4h4M10 12h5M10 16h5\"/>", "flow": "<rect x=\"3\" y=\"4\" width=\"6\" height=\"5\" rx=\"1.5\"/><rect x=\"15\" y=\"4\" width=\"6\" height=\"5\" rx=\"1.5\"/><rect x=\"9\" y=\"15\" width=\"6\" height=\"5\" rx=\"1.5\"/><path d=\"M9 6.5h6M6 9v3h12V9M12 12v3\"/>", "org": "<circle cx=\"12\" cy=\"5\" r=\"2.5\"/><circle cx=\"5\" cy=\"18\" r=\"2.5\"/><circle cx=\"12\" cy=\"18\" r=\"2.5\"/><circle cx=\"19\" cy=\"18\" r=\"2.5\"/><path d=\"M12 7.5v8M5 15.5V12h14v3.5\"/>", "bi": "<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/>", "ai": "<path d=\"M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z\"/><path d=\"M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z\"/>", "code": "<path d=\"M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16\"/>", "agile": "<path d=\"M20 12a8 8 0 1 1-2.3-5.6\"/><path d=\"M20 4v4h-4\"/><path d=\"M9 12l2 2 4-4\"/>", "plug": "<path d=\"M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4\"/>", "lean": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>", "work": "<circle cx=\"7\" cy=\"8\" r=\"2.5\"/><circle cx=\"17\" cy=\"8\" r=\"2.5\"/><circle cx=\"12\" cy=\"6\" r=\"2.5\"/><path d=\"M3 18c0-3 2-5 4-5M21 18c0-3-2-5-4-5M8 19c0-3 1.8-5 4-5s4 2 4 5\"/>", "bridge": "<path d=\"M2 17h20M5 17V9M19 17V9M5 9c3 4 11 4 14 0M9 17v-4M15 17v-4\"/>", "present": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M12 16v4M8 20h8M7 12l3-3 2 2 4-4\"/>", "pair": "<circle cx=\"8\" cy=\"8\" r=\"3\"/><circle cx=\"16\" cy=\"8\" r=\"3\"/><path d=\"M3 20c0-3.5 2.2-6 5-6s5 2.5 5 6M11 20c0-3.5 2.2-6 5-6s5 2.5 5 6\"/>", "scale": "<path d=\"M12 3v18M7 21h10M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z\"/>", "learn": "<path d=\"M2 9l10-5 10 5-10 5z\"/><path d=\"M6 11v5c3 2 9 2 12 0v-5M22 9v6\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18\"/>", "hand": "<path d=\"M3 12l4-4 4 2 3-2 7 6-3 3-3-2-2 2-3-2-2 1z\"/>", "cam": "<path d=\"M4 8h3l2-3h6l2 3h3v11H4z\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/>", "flame": "<path d=\"M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 5 1-1 1-5 1-9z\"/>", "trend": "<path d=\"M3 17l6-6 4 4 8-8M15 7h6v6\"/>", "leaf": "<path d=\"M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19l7-7\"/>", "dumb": "<path d=\"M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12\"/>", "chat": "<path d=\"M4 5h16v11H9l-5 4z\"/><path d=\"M8 9.5h8M8 12.5h5\"/>"};
 var DEST={"p-":["brief"],"agib":["ai"],"caltrack":["code"],"prototype":["flow"],"p-formation":["learn"],"voyages":["globe"]};
 ICON.brief='<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>';
 ICON.qkey='<path d="M5 19L19 5M19 5h-7M19 5v7"/><circle cx="6" cy="18" r="2"/>';
@@ -1000,7 +1064,7 @@ document.addEventListener("click",function(ev){
  if(el.hasAttribute("data-step")){step=+el.getAttribute("data-step");renderMethod();$("st-"+step).focus();return}
  if(el.hasAttribute("data-filter")){filter=el.getAttribute("data-filter");renderPath();$("chip-"+filter).focus();return}
  if(el.hasAttribute("data-uc")){var n=+el.getAttribute("data-uc");uc=(uc===n?-1:n);renderAI();$("uc-"+n).focus();return}
- if(el.hasAttribute("data-shot")){shot=+el.getAttribute("data-shot");renderCT();$("sh-"+shot).focus();return}
+ if(el.hasAttribute("data-shot")){var fromCard=el.classList.contains("see");shot=+el.getAttribute("data-shot");renderCT();if(fromCard){$("ct-screens").scrollIntoView({behavior:"smooth",block:"start"});$("sh-"+shot).focus({preventScroll:true})}else{$("sh-"+shot).focus()}return}
  if(el.hasAttribute("data-q")){var nq=+el.getAttribute("data-q");openQ=(openQ===nq?-1:nq);renderQuotes();$("qt-"+nq).focus();return}
  if(el.id==="qb-x"){var oq=openQ;openQ=-1;renderQuotes();if(oq>=0)$("qt-"+oq).focus();return}
  if(el.hasAttribute("data-photo")){openLB(+el.getAttribute("data-photo"));return}
