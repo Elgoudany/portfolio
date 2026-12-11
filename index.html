@@ -371,7 +371,11 @@ img{display:block}
 .tcard.nantes{background:var(--band);color:var(--band-fg)}
 .tcard.nantes p{color:var(--band-muted)}
 .tcard.nantes::after{content:"";position:absolute;right:-40px;bottom:-40px;width:220px;height:220px;border-radius:50%;border:1px dashed var(--band-line)}
-.tcard.nantes .play{width:54px;height:54px;border-radius:50%;background:var(--band-accent);display:grid;place-items:center;color:#0C1A15;position:relative;z-index:1}
+.tcard.nantes{align-content:start;gap:16px}
+.tcard .vframe{position:relative;z-index:1;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--band-line);background:#0B0E12}
+.tcard .vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tcard .vlink{position:relative;z-index:1;justify-self:start;font-size:14px;font-weight:600;color:var(--band-accent);text-decoration:none}
+.tcard .vlink:hover{text-decoration:underline}
 .tcard.soon{border:1.5px dashed var(--line);background:var(--surface)}
 .tcard.soon p{color:var(--muted)}
 .tcard .mono{color:var(--band-accent)}
@@ -616,10 +620,11 @@ img{display:block}
       <div class="mosaic" id="mosaic"></div>
     </div>
     <div class="cards2">
-      <a class="tcard nantes" href="https://drive.google.com/file/d/18Et8tOIKJ3JRX-8boV6W_eSxuHuZq_2F/view" target="_blank" rel="noopener">
+      <div class="tcard nantes">
         <div><p class="mono" data-t="nantes.when"></p><h3 style="margin-top:8px">Nantes</h3><p style="margin-top:8px" data-t="nantes.text"></p></div>
-        <div style="display:flex;align-items:center;gap:12px;position:relative;z-index:1"><span class="play"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M5 3l10 6-10 6z"/></svg></span><b data-t="nantes.cta"></b></div>
-      </a>
+        <div class="vframe"><iframe src="https://drive.google.com/file/d/18Et8tOIKJ3JRX-8boV6W_eSxuHuZq_2F/preview" title="Nantes" loading="lazy" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <a class="vlink" href="https://drive.google.com/file/d/18Et8tOIKJ3JRX-8boV6W_eSxuHuZq_2F/view" target="_blank" rel="noopener" data-t="nantes.cta"></a>
+      </div>
       <div class="tcard soon">
         <div><p class="mono" data-t="turk.when"></p><h3 style="margin-top:8px" data-t="turk.title"></h3><p style="margin-top:8px" data-t="turk.text"></p></div>
         <p class="mono" style="color:var(--muted)" data-t="soon"></p>
@@ -686,7 +691,7 @@ fr:{
  "ct.title":"Nutrition et entraînement, propulsés par l'IA","ct.text":"Repas analysés par l'IA à partir d'un texte, de la voix ou d'une photo, suivi du poids et du déficit, entraînement, coach IA et connexion à Claude. En trois langues, livrée à de premiers utilisateurs puis améliorée sur leurs retours.","ct.vid":"La vidéo de présentation","ct.vidopen":"Ouvrir dans Drive ↗","ct.f.k":"Fonctionnalités","ct.f.t":"Ce que fait l'application","ct.f.i":"Huit blocs, du repas pris en photo jusqu'à l'IA qui pilote l'entraînement. Le badge IA signale ce que l'IA fait à la place de l'utilisateur.","ct.v.k":"En images","ct.v.t":"Les écrans, un par un","ct.s.k":"Compétences mobilisées","ct.s.t":"Ce que CalTrack m'a fait pratiquer","ct.s.i":"Du besoin au produit en ligne, sans équipe de développement : cinq compétences, chacune avec ce qui la prouve dans l'app.","ct.see":"Voir l'écran ↓","ct.open":"Ouvrir l'app ↗","ct.blur":"Chiffres personnels floutés",
  "trip.kicker":"Voyages & photographie","trip.title":"Ce que je regarde quand je ne travaille pas","trip.intro":"J'aime voyager et j'aime photographier. Voici quelques images, cliquez pour les agrandir.",
  "indo.when":"Indonésie · 2017","indo.title":"Sulawesi du Sud, entre rivières et îles","indo.text":"Un séjour d'immersion : musique, scène, cuisine locale et des îles à l'eau turquoise.",
- "nantes.when":"France","nantes.text":"Une sélection de mes meilleures photos de Nantes, montées en vidéo.","nantes.cta":"Voir la vidéo",
+ "nantes.when":"France","nantes.text":"Une sélection de mes meilleures photos de Nantes, montées en vidéo.","nantes.cta":"Ouvrir dans Drive ↗",
  "turk.when":"Turquie · 2022","turk.title":"Turquie","turk.text":"Les photos de ce voyage arrivent bientôt.","soon":"Bientôt en ligne",
  "cb.q":"Photographier, c'est mettre sur la même ligne de mire la tête, l'œil et le cœur.","cb.c":"Henri Cartier-Bresson",
  "q.kicker":"Ce qui me guide","q.title":"Des phrases que je garde en tête","q.intro":"Quatre phrases qui disent, chacune à sa façon, ce que j'essaie de faire au travail. Touchez une tuile pour la lire.","q.all":"Toutes","q.ar":"Savants arabes","q.west":"Penseurs occidentaux",
@@ -718,7 +723,7 @@ en:{
  "ct.title":"Nutrition and training, powered by AI","ct.text":"Meals analysed by AI from text, voice or a photo, weight and deficit tracking, training, an AI coach and a connection to Claude. In three languages, shipped to first users then improved on their feedback.","ct.vid":"The promo video","ct.vidopen":"Open in Drive ↗","ct.f.k":"Features","ct.f.t":"What the app does","ct.f.i":"Eight blocks, from a meal snapped in a photo to AI running the training plan. The AI badge marks what AI does on the user's behalf.","ct.v.k":"Screens","ct.v.t":"The screens, one by one","ct.s.k":"Skills put to work","ct.s.t":"What CalTrack made me practise","ct.s.i":"From need to live product, with no development team: five skills, each with what proves it in the app.","ct.see":"See the screen ↓","ct.open":"Open the app ↗","ct.blur":"Personal figures blurred",
  "trip.kicker":"Travel & photography","trip.title":"What I look at when I'm not working","trip.intro":"I love travelling and I love taking pictures. Here are a few, click to enlarge.",
  "indo.when":"Indonesia · 2017","indo.title":"South Sulawesi, between rivers and islands","indo.text":"An immersion stay: music, the stage, local food and islands with turquoise water.",
- "nantes.when":"France","nantes.text":"A selection of my best photos of Nantes, edited into a video.","nantes.cta":"Watch the video",
+ "nantes.when":"France","nantes.text":"A selection of my best photos of Nantes, edited into a video.","nantes.cta":"Open in Drive ↗",
  "turk.when":"Turkey · 2022","turk.title":"Turkey","turk.text":"Photos from this trip are coming soon.","soon":"Coming soon",
  "cb.q":"To photograph is to put one's head, one's eye and one's heart on the same axis.","cb.c":"Henri Cartier-Bresson",
  "q.kicker":"What guides me","q.title":"Words I keep in mind","q.intro":"Four sentences that each say, in their own way, what I try to do at work. Tap a tile to read it.","q.all":"All","q.ar":"Arab scholars","q.west":"Western thinkers",
