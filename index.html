@@ -466,6 +466,35 @@ img{display:block}
 .fade{animation:fade .35s ease both}
 @keyframes fade{from{opacity:.001}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}.flowline::after{left:87.5%}}
+
+/* Accueil : scène noire cinématique (le fond du portrait se fond dans la page) */
+.band.home,body:has([data-route="accueil"]:not([hidden])) .nav,body:has([data-route="accueil"]:not([hidden]))::before{--band:#000;--band-2:#101319;--band-line:#242A35;background:#000}
+.band.home::after{display:none}
+.home-ghost{position:absolute;left:50%;top:14px;transform:translateX(-50%);font-family:var(--display);font-weight:800;font-size:15.5vw;line-height:.8;letter-spacing:-.05em;white-space:nowrap;text-transform:uppercase;color:rgba(255,255,255,.055);pointer-events:none;user-select:none}
+.home .hero{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:stretch;padding-block:0}
+.home .hero>div:first-child{align-self:center;padding-block:72px 56px;position:relative;z-index:2}
+.home .hero h1{font-size:clamp(38px,5.6vw,74px);line-height:1;letter-spacing:-.035em}
+.home .lede{max-width:50ch}
+.home .portrait{width:auto;aspect-ratio:auto;align-self:end;margin-right:-24px}
+.home .portrait::before{display:none}
+.home .portrait img{display:block;height:auto;border:0;border-radius:0;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.home .portrait span{right:24px;bottom:36px}
+@media (prefers-reduced-motion:no-preference){
+  .home .hero>div:first-child>*{animation:rise .9s cubic-bezier(.22,1,.36,1) backwards}
+  .home .hero h1{animation-delay:.12s}.home .lede{animation-delay:.24s}.home .cta{animation-delay:.36s}
+  .home .portrait img{animation:settle 1.8s cubic-bezier(.16,1,.3,1) backwards}
+  .home-ghost{animation:fade 1.6s .5s backwards}
+}
+@keyframes rise{from{opacity:0;transform:translateY(26px);filter:blur(8px)}}
+@keyframes settle{from{opacity:0;transform:scale(1.06)}}
+@keyframes fade{from{opacity:0}}
+@media (max-width:760px){
+  .home-ghost{display:none}
+  .home .hero{grid-template-columns:minmax(0,1fr);gap:0}
+  .home .portrait{order:-1;width:min(270px,100%);margin:12px auto 0}
+  .home .portrait span{left:auto;right:0;bottom:30px}
+  .home .hero>div:first-child{padding-block:8px 32px}
+}
 </style>
 
 <header class="nav">
@@ -489,7 +518,8 @@ img{display:block}
 <main id="app">
 <!-- HOME -->
 <div data-route="accueil" class="route">
-  <div class="band">
+  <div class="band home">
+    <div class="home-ghost" aria-hidden="true">Elgoudany</div>
     <div class="wrap">
       <div class="hero">
         <div>
@@ -502,7 +532,7 @@ img{display:block}
             <a class="btn ghost cvbtn" href="cv.pdf" download="CV_Hamza_Elgoudany_2026.pdf"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 2v8M4.5 7L8 10.5 11.5 7M3 13.5h10"/></svg><span data-t="cv.btn"></span></a>
           </div>
         </div>
-        <div class="portrait"><img src="img/portrait.jpg" alt="Hamza Elgoudany" width="320" height="320"><span data-t="hero.badge"></span></div>
+        <div class="portrait"><img src="img/portrait.jpg" alt="Hamza Elgoudany" width="640" height="640"><span data-t="hero.badge"></span></div>
       </div>
       <div class="stats" id="stats"></div>
     </div>
