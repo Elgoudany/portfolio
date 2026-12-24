@@ -5,6 +5,8 @@ description: Build cinematic, award-level websites, landing pages and hero secti
 
 # MotionSites Web Builder
 
+> **Setup in this repository:** `examples/` and `media/` are not stored here (their license does not allow redistribution). Before using them, run `git clone --depth 1 https://github.com/Motionsites-AI/claude-skill /tmp/motionsites` and read them from `/tmp/motionsites/plugins/motionsites-web-builder/skills/motionsites-web-builder/`.
+
 AI websites look average because they start from a vague idea and no real media. This skill starts from a **real, finished design** that people already love and copy every day, then makes it the user's own. That is the whole trick: a great reference, real media, then a careful build and one honest look at the result.
 
 ## Workflow
