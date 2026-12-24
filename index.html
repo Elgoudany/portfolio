@@ -470,7 +470,7 @@ img{display:block}
 /* Accueil : scène noire cinématique (le fond du portrait se fond dans la page) */
 .band.home,body:has([data-route="accueil"]:not([hidden])) .nav,body:has([data-route="accueil"]:not([hidden]))::before{--band:#000;--band-2:#101319;--band-line:#242A35;background:#000}
 .band.home::after{display:none}
-.home-ghost{position:absolute;left:50%;top:14px;transform:translateX(-50%);font-family:var(--display);font-weight:800;font-size:15.5vw;line-height:.8;letter-spacing:-.05em;white-space:nowrap;text-transform:uppercase;color:rgba(255,255,255,.055);pointer-events:none;user-select:none}
+.home-ghost{position:absolute;left:0;right:0;top:14px;overflow:hidden;font-family:var(--display);font-weight:800;font-size:15.5vw;line-height:.8;letter-spacing:-.05em;white-space:nowrap;text-transform:uppercase;color:rgba(255,255,255,.085);pointer-events:none;user-select:none}
 .home .hero{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:stretch;padding-block:0}
 .home .hero>div:first-child{align-self:center;padding-block:72px 56px;position:relative;z-index:2}
 .home .hero h1{font-size:clamp(38px,5.6vw,74px);line-height:1;letter-spacing:-.035em}
@@ -484,12 +484,19 @@ img{display:block}
   .home .hero h1{animation-delay:.12s}.home .lede{animation-delay:.24s}.home .cta{animation-delay:.36s}
   .home .portrait img{animation:settle 1.8s cubic-bezier(.16,1,.3,1) backwards}
   .home-ghost{animation:fade 1.6s .5s backwards}
+  .home-ghost>div{display:flex;width:max-content;animation:slide 24s linear infinite}
+  .home .portrait img{animation:settle 1.8s cubic-bezier(.16,1,.3,1) backwards,float 6s 1.8s ease-in-out infinite}
+  .home .portrait span{animation:rise .9s .9s cubic-bezier(.22,1,.36,1) backwards}
+  .home .portrait span::before{animation:pulse 2s infinite}
 }
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(98,214,169,.7)}100%{box-shadow:0 0 0 10px rgba(98,214,169,0)}}
 @keyframes rise{from{opacity:0;transform:translateY(26px);filter:blur(8px)}}
 @keyframes settle{from{opacity:0;transform:scale(1.06)}}
 @keyframes fade{from{opacity:0}}
 @media (max-width:760px){
-  .home-ghost{display:none}
+  .home-ghost{top:22px;font-size:30vw}
   .home .hero{grid-template-columns:minmax(0,1fr);gap:0}
   .home .portrait{order:-1;width:min(270px,100%);margin:12px auto 0}
   .home .portrait span{left:auto;right:0;bottom:30px}
@@ -519,7 +526,7 @@ img{display:block}
 <!-- HOME -->
 <div data-route="accueil" class="route">
   <div class="band home">
-    <div class="home-ghost" aria-hidden="true">Elgoudany</div>
+    <div class="home-ghost" aria-hidden="true"><div><span>Elgoudany · Product Owner ·&nbsp;</span><span>Elgoudany · Product Owner ·&nbsp;</span></div></div>
     <div class="wrap">
       <div class="hero">
         <div>
@@ -1145,5 +1152,19 @@ if(dp){dp.prompt();dp.userChoice.finally(function(){dp=null});return}
 var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
 alert(ios?(en?"Tap Share, then 'Add to Home Screen'.":"Touchez Partager, puis « Sur l'écran d'accueil ».")
 :(en?"Use your browser menu (⋮) > 'Install app' / 'Add to Home screen'. Open the site in Chrome or Edge.":"Utilisez le menu du navigateur (⋮) > « Installer l'application » / « Ajouter à l'écran d'accueil ». Ouvrez le site dans Chrome ou Edge."))})})();
+</script>
+<script>
+/* Accueil : apparitions au défilement et compteurs */
+(function(){
+  if(!('IntersectionObserver' in window)||!Element.prototype.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var io=new IntersectionObserver(function(list){list.forEach(function(x){
+    if(!x.isIntersecting)return;var el=x.target;io.unobserve(el);
+    el.animate([{opacity:0,transform:'translateY(48px) scale(.96)'},{opacity:1,transform:'none'}],{duration:800,easing:'cubic-bezier(.22,1,.36,1)'});
+    var b=el.classList.contains('stat')&&el.querySelector('b'),n=b&&b.firstChild;
+    if(n&&n.nodeType===3&&/^\d+$/.test(n.nodeValue.trim())){var end=+n.nodeValue,t0=null;
+      requestAnimationFrame(function step(t){t0=t0||t;var k=Math.min((t-t0)/1400,1);n.nodeValue=Math.round(end*k);if(k<1)requestAnimationFrame(step)})}
+  })},{threshold:.15});
+  document.querySelectorAll('[data-route="accueil"] .stat,[data-route="accueil"] .rooms-head,[data-route="accueil"] .grid-rooms>*').forEach(function(el){io.observe(el)});
+})();
 </script>
 </body></html>
